@@ -1,0 +1,76 @@
+# Директории, создаваемые Android Studio
+/.idea/
+/.gradle/
+/local.properties
+/captures/
+
+# Файлы системы и IDE
+*.iml
+*.log
+*.hprof
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*.swn
+
+# Кэш Gradle и артефакты сборки
+/.gradle/
+/build/
+/out/
+/!gradle-wrapper.jar
+
+# Артефакты CI/CD
+/.github/workflows/*.log
+*.apk
+*.aab
+*.ap_
+*.keystore
+
+# Файлы тестирования
+/test-results/
+/androidTest-results/
+
+# Файлы кэширования IntelliJ IDEA/Android Studio
+.idea/workspace.xml
+.idea/libraries/
+.idea/modules.xml
+.idea/.name
+.idea/assetWizardSettings.xml
+.idea/caches/
+.idea/httpRequests/
+.idea/misc.xml
+
+# Локальные настройки пользователя
+*.keystore
+*.jks
+*.key
+*.pem
+*.p12
+.env
+/app/google-services.json
+/firebase/
+
+
+# Директории для хранения загруженных файлов
+/server/uploads/
+/server/uploads/**
+/server/profile-images/
+/server/profile-images/**
+/uploads/
+/uploads/**
+/profile-images/
+/profile-images/**
+
+# Добавляю сервисный аккаунт Firebase
+/server/src/main/resources/spotsy-chapkir-firebase-adminsdk-fbsvc-80eaac74b9.json
+
+# Добавляю сервисный аккаунт Firebase
+/server/src/main/resources/spotsy-chapkir-firebase-adminsdk-fbsvc-80eaac74b9.json
+
+# Ignore admin desktop directory
+/admin-desktop/
+
+/server_description.txt
+/server_description_gost_part1.txt
+/server_description_gost_part2.txt

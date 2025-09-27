@@ -1,0 +1,53 @@
+package com.example.server.UsPinterest.controller;
+
+import com.example.server.UsPinterest.dto.NotificationResponse;
+import com.example.server.UsPinterest.service.NotificationService;
+
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import lombok.RequiredArgsConstructor;
+
+@RestController
+@RequiredArgsConstructor
+@RequestMapping("/api/notifications")
+@CrossOrigin(origins = "*")
+public class NotificationController {
+
+    private final NotificationService notificationService;
+
+    @GetMapping
+    public ResponseEntity<List<NotificationResponse>> getNotifications(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size) {
+        return ResponseEntity.ok(notificationService.getUserNotifications(page, size));
+    }
+
+    @GetMapping("/all")
+    public ResponseEntity<List<NotificationResponse>> getAllNotifications() {
+        return ResponseEntity.ok(notificationService.getAllUserNotifications());
+    }
+
+    @GetMapping("/unread-count")
+    public ResponseEntity<Map<String, Long>> getUnreadCount() {
+        Long count = notificationService.getUnreadNotificationsCount();
+        Map<String, Long> response = new HashMap<>();
+        response.put("count", count);
+        return ResponseEntity.ok(response);
+    }
+
+    @PostMapping("/mark-read/{id}")
+    public ResponseEntity<?> markAsRead(@PathVariable Long id) {
+        notificationService.markNotificationAsRead(id);
+        return ResponseEntity.ok().build();
+    }
+
+    @PostMapping("/mark-all-read")
+    public ResponseEntity<?> markAllAsRead() {
+        notificationService.markAllNotificationsAsRead();
+        return ResponseEntity.ok().build();
+    }
+}
